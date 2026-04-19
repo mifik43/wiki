@@ -1,0 +1,23 @@
+{% extends 'admin/base.html' %}
+
+{% block head_css %}
+    {{ super() }}
+    <!-- Можно добавить свои стили -->
+{% endblock %}
+
+{% block access_control %}
+    {% if current_user.is_authenticated %}
+    <ul class="nav navbar-nav navbar-right">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                {{ current_user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{{ url_for('index') }}">На сайт</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">Выйти</a></li>
+            </ul>
+        </li>
+    </ul>
+    {% endif %}
+{% endblock %}

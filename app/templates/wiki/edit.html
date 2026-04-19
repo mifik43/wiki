@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
+{% endblock %}
+
+{% block content %}
+<h1>{% if page %}Редактирование: {{ page.title }}{% else %}Новая страница{% endif %}</h1>
+<form method="post">
+    {% if not page %}
+    <div class="mb-3">
+        <label for="title" class="form-label">Заголовок</label>
+        <input type="text" class="form-control" id="title" name="title" required>
+    </div>
+    {% endif %}
+    <div class="mb-3">
+        <label for="content" class="form-label">Содержимое (Markdown)</label>
+        <textarea id="content" name="content" rows="20" class="form-control">{% if page %}{{ page.current_revision.content }}{% endif %}</textarea>
+    </div>
+    {% if page %}
+    <div class="mb-3">
+        <label for="comment" class="form-label">Комментарий к изменению</label>
+        <input type="text" class="form-control" id="comment" name="comment">
+    </div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% if page %}{{ url_for('wiki.view', slug=page.slug) }}{% else %}{{ url_for('wiki.index') }}{% endif %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
+<script>
+    var simplemde = new SimpleMDE({ element: document.getElementById("content") });
+</script>
+{% endblock %}

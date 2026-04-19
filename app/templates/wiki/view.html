@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h1>{{ page.title }}</h1>
+    <div>
+        {% if current_user.is_authenticated and current_user.has_permission('wiki_edit') %}
+        <a href="{{ url_for('wiki.edit', slug=page.slug) }}" class="btn btn-outline-primary">Редактировать</a>
+        {% endif %}
+        <a href="{{ url_for('wiki.history', slug=page.slug) }}" class="btn btn-outline-secondary">История</a>
+    </div>
+</div>
+<hr>
+<div class="wiki-content">
+    {{ page.current_revision.content|markdown }}
+</div>
+<p class="text-muted mt-3">
+    Последнее изменение: {{ page.updated_at.strftime('%d.%m.%Y %H:%M') }} 
+    пользователем {{ page.current_revision.created_by.username }}
+    {% if page.current_revision.comment %}({{ page.current_revision.comment }}){% endif %}
+</p>
+{% endblock %}

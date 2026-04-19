@@ -1,0 +1,37 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<div class="container">
+    <h2>Добро пожаловать в панель администратора</h2>
+    <hr>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Пользователи</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ user_count }}</h5>
+                    <p class="card-text">Зарегистрировано</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Страницы Wiki</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ page_count }}</h5>
+                    <p class="card-text">Всего страниц</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Клиенты CRM</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ client_count }}</h5>
+                    <p class="card-text">В базе</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
